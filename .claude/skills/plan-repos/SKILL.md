@@ -26,6 +26,15 @@ the plan the portal uses to generate one OpenSpec package per repository.
    `published-file`, `event`, `config`), the repository that provides it and the ones that consume it.
    Keep the prose in `contract` too.
 
+8. For a "Definición corta", include `criteriaIds` on every repository. Assign each
+   approved criterion code exactly once to the repository responsible for the
+   acceptance scenario, including for cross-repository criteria. Other repositories
+   carry the integration scope and support scenarios without claiming the code.
+   Use an empty array when a repository owns no criterion. Preserve the approved
+   boundary and contract pins. Do not invent criterion codes or return an origin ID:
+   Qubipods binds the returned plan to the supplied originRef server-side.
+
+
 ## Answer
 Answer ONLY with one fenced ```json block, nothing else after it:
 
@@ -35,6 +44,7 @@ Answer ONLY with one fenced ```json block, nothing else after it:
   "contracts": [{ "slug": "<slug>", "title": "<title>", "types": ["http-api"], "provider": "<repo in the plan>", "consumers": ["<repo in the plan>"] }] }
 ```
 `contracts` only when step 7 applies; otherwise omit it.
+`criteriaIds` only when step 8 applies. Add it beside `dependsOn` on each repo.
 
 ## Hard rules
 - Only repository names from the candidate list, written exactly as given.

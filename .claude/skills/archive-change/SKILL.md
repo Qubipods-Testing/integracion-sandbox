@@ -12,10 +12,10 @@ out of the active set — the formal close of the ADD cycle.
 ## Steps
 1. For each change id in the instruction, confirm its work is merged to the default
    branch and live (the client accepted it). Do not archive unfinished work.
-2. Run `npx openspec archive <change-id> --yes` for each — this moves
+2. Run `openspec archive <change-id> --yes` for each — this moves
    `openspec/changes/<change-id>/` into `openspec/changes/archive/<date>-<change-id>/`
-   and updates `openspec/specs/` (the living specs).
-3. Run `npx openspec validate --strict` (or `npx openspec list`) to confirm the
+   and updates `openspec/specs/` (the living specs). Use the installed `openspec` CLI version 2 or later (`@fission-ai/openspec`, Node 22.20+); never `npx openspec`, which fetches an unrelated npm package. If `openspec --version` fails or is below 2, install it with `npm i -g @fission-ai/openspec@2` first.
+3. Run `openspec validate` (or `openspec list`) to confirm the
    living specs are consistent after the archive.
 4. Open a pull request against the base branch the instruction names under "Rama base" (the
    repository's default branch when it names none; see the hard rules). Never merge — the AI Architect merges it

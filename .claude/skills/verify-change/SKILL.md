@@ -52,8 +52,9 @@ code.
    `pullRequests` lists the GitHub PR URLs this verification covers (normally the one
    you verify; after a merge, every PR of the change contained in `headSha`).
 6. Commit that file to the pull request branch (never to the default branch) with the attribution the
-   "## Entrega" block names (a Co-Authored-By trailer only when it says so; without the
-   block, add it), and push. Do not change anything else in the repository.
+   "## Entrega" block names (a Co-Authored-By trailer only when it says so). Without the block, add the
+   trailer only when the repository's `.claude/settings.json` does not set `attribution.commit` to an
+   empty string. Then push. Do not change anything else in the repository.
    If the instruction says the pull request is ALREADY MERGED: verify the merge commit it
    names on the base branch (default or release), set `headSha` to that merge commit, list ALL the change's
    pull requests in `pullRequests`, and deliver the file through a separate pull request
@@ -62,6 +63,37 @@ code.
    names, else `qa/<id>-verification`, into the base branch the instruction names
    (the release branch when there is one, otherwise the repository's default branch). Never push
    to the merged branch.
+
+## Definición corta
+When the instruction includes this heading, keep the approved originRef and
+responsible keys it provides. Enumerate one row per scenario in the delta,
+including carried regressions in MODIFIED. Read each `dercas-ac` mark alongside
+its scenario. A proposal row referencing the current responsible AC is the same
+criterion as its owner scenario. Keep every other acceptance row in the proposal,
+each approved decision by its code, and each contract by slug@version. Count
+contracts from the installed index and the change's contract declarations once
+per slug@version. Add each metric or NFR given as a criterion in the instruction
+and one visual fidelity criterion per screen named for this package in the
+instruction or the mockup. Use screen codes to count overlaps once (one
+`data-qa-screen="<screen code>"` marker per distinct screen when present), keeping
+a screen's states together in one result.
+
+For a marked scenario add `originRef`, `code` (the visible AC), `role`, and
+`scenario` (repository-relative delta file plus GitHub heading anchor, or a
+line anchor for an owner). Use source "spec". For role=owner the id is
+`short:<sha256>` of the UTF-8 bytes of `JSON.stringify([originRef, code])`.
+For role=support use `short-support:<sha256>` of
+`JSON.stringify([originRef, code, scenario])`; keep the anchor stable across
+series. Copy the marks and visible codes of historical scenarios even when an
+older and a current criterion share a code. Historical and support results
+never count for the current owner. Verify regressions with evidence even when
+carried into a later series.
+
+These fields extend the report in step 5 for marked short scenarios. Keep the
+other rows and evidence in the existing format. Give the test, command output,
+or static check and a usable reference when available. The whole report fits at
+most 200 rows, including regression and extra criteria. Report the excess when
+it does not fit. Never drop rows to fit the report or split it automatically.
 
 ## Hard rules
 - No PASS without evidence of kind test, command or static. A PASS with kind manual is invalid.

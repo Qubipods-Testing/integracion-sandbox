@@ -6,7 +6,7 @@ description: Apply an approved OpenSpec change red-first, as pull requests only.
 # implement-change
 
 Apply an OpenSpec change whose proposal the lead has already merged (that merge is
-the authorization to apply). Work in small series, tests first.
+the authorization to apply). Work series by series, each one a code milestone, tests first.
 
 ## Steps
 1. Read `openspec/changes/<change-id>/` — proposal, design, tasks, specs.
